@@ -1,0 +1,33 @@
+# Default configuration for TFT Hyperparameter Optimization
+# Adjust these settings based on your dataset and compute budget.
+
+# ── Data Preparation ──────────────────────────────────────────────────────────
+data:
+  max_encoder_length: 36        # History window (timesteps)
+  max_prediction_length: 6      # Forecast horizon (timesteps)
+  batch_size: 64
+  num_workers: 0                # DataLoader workers (0 = main process)
+
+# ── Search Space Ranges ───────────────────────────────────────────────────────
+search_space:
+  hidden_size_range: [8, 128]
+  hidden_continuous_size_range: [8, 128]
+  attention_head_size_range: [1, 4]
+  dropout_range: [0.1, 0.3]
+  gradient_clip_val_range: [0.01, 1.0]
+  learning_rate_range: [0.001, 0.1]
+
+# ── Optimization Settings ─────────────────────────────────────────────────────
+optimization:
+  n_trials: 200                 # Number of Optuna trials
+  max_epochs: 50                # Max epochs per trial
+  timeout: 28800                # Total timeout in seconds (8 hours)
+  use_learning_rate_finder: false
+  limit_train_batches: 30       # Batches per epoch (speeds up trial evaluation)
+  reduce_on_plateau_patience: 4
+
+# ── Output Paths ──────────────────────────────────────────────────────────────
+output:
+  model_path: "optuna_checkpoints"   # Directory for per-trial model checkpoints
+  log_dir: "lightning_logs"          # TensorBoard log directory
+  study_path: "study_results.pkl"    # Serialized Optuna study
